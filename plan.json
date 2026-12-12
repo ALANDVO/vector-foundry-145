@@ -1,0 +1,1 @@
+{"schema_version":1,"current_feature":"cli-global-flag","features":[{"id":"cli-global-flag","title":"Fix --global CLI option parsing","status":"done","acceptance":["uipro init --ai claude --global works without 'unknown option' error"],"implementation":["cli/app.py"],"tests":["tests/test_cli_global_flag.py"]}],"product_name":"vector-foundry-145","account":"alan"}
