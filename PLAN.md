@@ -10,10 +10,14 @@ continue-implementation
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `cli/app.py: added --version subcommand with --format flag (text/json)`
+
+Tests: `tests/test_cli_global_flag.py: still passes`
 
 ---
 

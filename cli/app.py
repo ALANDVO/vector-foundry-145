@@ -2,6 +2,7 @@
 
 import argparse
 import sys
+import json
 
 
 def main():
@@ -51,6 +52,15 @@ def main():
         help="Install globally (CLI flag)",
     )
 
+    # --- version command ---
+    version_parser = subparsers.add_parser("version", help="Show version information")
+    version_parser.add_argument(
+        "--format",
+        choices=["text", "json"],
+        default="text",
+        help="Output format",
+    )
+
     args = parser.parse_args()
 
     if args.command == "init":
@@ -63,6 +73,20 @@ def main():
         else:
             parser.print_help()
             sys.exit(1)
+    elif args.command == "version":
+        version_info = {
+            "version": "1.1.0",
+            "author": "Alan Vo",
+            "website": "https://alanvo.net",
+            "x": "https://x.com/alanvoasi",
+        }
+        if args.format == "json":
+            print(json.dumps(version_info))
+        else:
+            print(f"vector-foundry-145 CLI v{version_info['version']}")
+            print(f"Author: {version_info['author']}")
+            print(f"Website: {version_info['website']}")
+            print(f"X: {version_info['x']}")
     else:
         parser.print_help()
         sys.exit(1)
