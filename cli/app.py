@@ -49,7 +49,7 @@ def main():
         action="store_true",
         default=False,
         dest="is_global",
-        help="Install globally (CLI flag)",
+        help="Install the CLI globally (system-wide, available in PATH)",
     )
 
     # --- version command ---
